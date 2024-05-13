@@ -11,3 +11,9 @@
         }
     }
 </script>
+
+<style>
+    i {
+        padding-top: 2px;
+    }
+</style>

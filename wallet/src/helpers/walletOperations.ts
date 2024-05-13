@@ -5,8 +5,10 @@ export async function createWallet(walletName: string, walletPassword: string) {
   try {
     const beekeeperSession = await createBeekeeper()
     const { wallet } = await beekeeperSession.createWallet(walletName, walletPassword);
-    alert("Utworzono portfel: " + walletName)
+    // const index = beekeeperSession.listWallets().findIndex(wallet => wallet.name == walletName)
+    // beekeeperSession.listWallets()[index].unlock(walletPassword);
     console.log(beekeeperSession.listWallets())
+    alert("Utworzono portfel: " + walletName )
   } catch (error) {
     throw error
   }

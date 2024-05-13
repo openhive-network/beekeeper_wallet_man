@@ -63,7 +63,7 @@ export default {
   padding: 10%;
   display: flex;
   flex-flow: row wrap;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: start;
   gap: 50px;
 }

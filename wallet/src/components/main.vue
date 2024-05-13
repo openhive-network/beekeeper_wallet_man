@@ -3,23 +3,23 @@
       <p>Creating wallet</p>
       <form class="form_password">
         <div class="input-group">
-          <label for="wallet-name">Nazwa portfela:</label>
+          <label for="wallet-name">Wallet name</label>
           <input type="text" name="wallet-name" id="wallet-name" v-model="walletName" @input="validateName" required>
         </div>
-        <p v-if="isWalletNameInvalid" class="isInvalid">Nazwa portfela nie może być pusta ani zawierać znaków specjalnych.</p>
-        <p v-if="walletExists" class="isInvalid">Taki portfel już istnieje.</p>
+        <p v-if="isWalletNameInvalid" class="isInvalid">Wallet name cannot be empty or contain special characters</p>
+        <p v-if="walletExists" class="isInvalid">Wallet with this name already exists</p>
         <div class="input-group">
-          <label for="password">Wpisz hasło:</label>
+          <label for="password">Enter password</label>
           <input type="password" name="password" id="password" v-model="password" @input="validatePassword" required>
         </div>
         <div class="input-group">
-          <label for="password-check">Powtórz hasło:</label>
+          <label for="password-check">Repeat password</label>
           <input type="password" name="password-check" id="password-check" v-model="confirmPassword" @input="validatePassword" required>
         </div>
-        <p v-if="isPasswordMismatch" class="isInvalid">Hasła nie są identyczne.</p>
-        <p v-if="isPasswordInvalid" class="isInvalid">Hasło musi mieć co najmniej 8 znaków, zawierać co najmniej jedną cyfrę, jeden znak specjalny i jedną dużą literę.</p>
+        <p v-if="isPasswordMismatch" class="isInvalid">Passwords must be the same</p>
+        <p v-if="isPasswordInvalid" class="isInvalid">Password must be at least 8 characters long, contain at least one number, one special character and one uppercase letter</p>
         <router-link to="/wallets">
-          <Button :disabled="isButtonDisabled" @click="handleCreateWallet" msg="Potwierdz" className="fa-solid fa-angle-right" class="form_btn" id="form_btn"></Button>
+          <Button :disabled="isButtonDisabled" @click="handleCreateWallet" msg="Continue" className="fa-solid fa-angle-right" class="form_btn" id="form_btn"></Button>
         </router-link>
       </form>
     </main>
@@ -113,7 +113,7 @@ p {
 }
 
 .form_password label {
-    color: #f0f8ff;
+    color: #ffffffd2;
     font-size: 15px;
     font-weight: 700;
     text-transform: uppercase;
@@ -156,7 +156,7 @@ a {
     border: none;
     background: none;
     align-self: flex-start;
-    transition: .4s ease-in-out;
+    transition: .3s ease-in-out;
 }
 
 .form_btn:hover {
