@@ -1,10 +1,6 @@
 <template>
     <header>
         <router-link to="/"><h1>Beekeeper Wallet</h1></router-link>
-        <div class="header_nav">
-            <router-link to="/"><p>Home</p></router-link>
-            <router-link to="/wallets"><p>Wallets</p></router-link>
-        </div>
         <RemTime min="15" sec="00"></RemTime>
     </header>
 </template>
@@ -22,7 +18,6 @@ export default {
 
 <style>
 header {
-    width: 100%;
     padding: 0 5% 0 5%;
     height: 12vh;
     background: rgb(14,14,14);
@@ -80,5 +75,20 @@ header p {
 
 header a {
     text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  header {
+    display: block;
+    height: max-content;
+    text-align: center;
+  }
+  header h1 {
+  font-size: 20px;
+  }
+  header p {
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
 }
 </style>

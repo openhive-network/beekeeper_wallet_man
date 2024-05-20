@@ -1,5 +1,5 @@
 <template>
-    <main>
+    <main class="main-main">
       <p>Creating wallet</p>
       <form class="form_password">
         <div class="input-group">
@@ -18,7 +18,7 @@
         </div>
         <p v-if="isPasswordMismatch" class="isInvalid">Passwords must be the same</p>
         <p v-if="isPasswordInvalid" class="isInvalid">Password must be at least 8 characters long, contain at least one number, one special character and one uppercase letter</p>
-        <router-link to="/wallets">
+        <router-link to="/">
           <Button :disabled="isButtonDisabled" @click="handleCreateWallet" msg="Continue" className="fa-solid fa-angle-right" class="form_btn" id="form_btn"></Button>
         </router-link>
       </form>
@@ -51,7 +51,7 @@
     methods: {
       async handleCreateWallet() {
         try {
-          await createWallet(this.walletName, this.password);
+          await createWallet(this.walletName, this.password, this.$beekeeper);
           console.log("Utworzono portfel");
         } catch (error) {
           console.error(error);
@@ -86,7 +86,7 @@
   };
   </script>
 <style>
-main {
+.main-main {
     width: 100%;
     min-height: 88vh;
     background: rgb(27,27,27);
@@ -98,11 +98,13 @@ filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#1b1b1b",endCo
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 20px;
 }
-p {
+.main-main > p {
     font-size: 25px;
     color: #f0f8ff;
     font-weight: bold;
+    margin-bottom: 30px;
 }
 .form_password {
     display: flex;

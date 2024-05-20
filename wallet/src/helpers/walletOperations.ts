@@ -1,13 +1,10 @@
 import { useRouter } from 'vue-router';
 import { createBeekeeper } from './beekeeperSession'
 
-export async function createWallet(walletName: string, walletPassword: string) {
+export async function createWallet(walletName: string, walletPassword: string, session: any) {
   try {
-    const beekeeperSession = await createBeekeeper()
-    const { wallet } = await beekeeperSession.createWallet(walletName, walletPassword);
-    // const index = beekeeperSession.listWallets().findIndex(wallet => wallet.name == walletName)
-    // beekeeperSession.listWallets()[index].unlock(walletPassword);
-    console.log(beekeeperSession.listWallets())
+    const { wallet } = await session.createWallet(walletName, walletPassword);
+    session.openWallet(walletName).unlock(walletPassword)
     alert("Utworzono portfel: " + walletName )
   } catch (error) {
     throw error

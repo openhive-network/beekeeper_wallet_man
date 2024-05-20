@@ -13,8 +13,8 @@ const generateRandomSalt = (saltLength: number): string => {
 
 export const createBeekeeper = async () => {
     try {
-        const beekeeper = await beekeeperFactory()
-        const session = await beekeeper.createSession(generateRandomSalt(16))
+        const beekeeper = await beekeeperFactory();
+        const session = await beekeeper.createSession(generateRandomSalt(16));
         return session;
         
     }
