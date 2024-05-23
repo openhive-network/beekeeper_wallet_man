@@ -11,13 +11,12 @@
         </div>
                 
             <p class="details-title">Beekeeper Wallet</p>
-        <div class="wallet-details">
+        <div class="wallet-details" id="wallet-details">
             <div class="details-buttons">
-                <span class="details-btn">Import key</span>
-                <span class="details-btn">Delete key</span>
-                <span class="details-btn">Encrypt data</span>
-                <span class="details-btn">Decrypt data</span>
-                <span class="details-btn">Sign the document</span>
+                <button @click="importKeys()">Import key</button>
+                <button @click="encryptData()">Encrypt data</button>
+                <button @click="decryptData()">Decrypt data</button>
+                <button @click="signDocs()">Sign a documents</button>
             </div>
             <div class="details-info">
                 <h2>Wallet: {{ wallet.name }}</h2>
@@ -31,6 +30,55 @@
                 <div class="keys">
                     <span v-for="key in publicKeys">{{ key }}</span>
                 </div>
+            </div>
+        </div>
+        <div class="import-keys non-active" id="import-keys">
+            <div>
+                <button @click="defaultClass()" class="back-button"><i class="fa-solid fa-xmark"></i> Back to wallet</button>
+                <input type="text" placeholder="Enter key" v-model="key">
+                <button @click="defaultClass()">Import key</button>
+            </div>
+        </div>
+        <div class="encrypt-data non-active" id="encrypt-data">
+            <div>
+                <button @click="defaultClass()" class="back-button"><i class="fa-solid fa-xmark"></i> Back to wallet</button>
+                <input type="text" placeholder="Enter data" v-model="data">
+                <div class="keys-space">
+                    <p>Keys</p>
+                    <input type="text">
+                    <div class="keys">
+                        <span v-for="key in publicKeys">{{ key }}</span>
+                    </div>
+                </div>
+                <button @click="defaultClass()">Encrypt data</button>
+            </div>
+        </div>
+        <div class="decrypt-data non-active" id="decrypt-data">
+            <div>
+                <button @click="defaultClass()" class="back-button"><i class="fa-solid fa-xmark"></i> Back to wallet</button>
+                <input type="text" placeholder="Enter data" v-model="data">
+                <div class="keys-space">
+                    <p>Keys</p>
+                    <input type="text">
+                    <div class="keys">
+                        <span v-for="key in publicKeys">{{ key }}</span>
+                    </div>
+                </div>
+                <button @click="defaultClass()">Decrypt data</button>
+            </div>
+        </div>
+        <div class="sign-docs non-active" id="sign-docs">
+            <div>
+                <button @click="defaultClass()" class="back-button"><i class="fa-solid fa-xmark"></i> Back to wallet</button>
+                <input type="text" placeholder="Enter key" v-model="key">
+                <div class="keys-space">
+                    <p>Keys</p>
+                    <input type="text">
+                    <div class="keys">
+                        <span v-for="key in publicKeys">{{ key }}</span>
+                    </div>
+                </div>
+                <button @click="defaultClass()">Sign the documents</button>
             </div>
         </div>
     </main>
@@ -99,6 +147,43 @@
             const session = this.$beekeeper
             const keys = session.openWallet(walletName).getPublicKeys()
             this.publicKeys = keys
+        },
+        importKeys() {
+            var wallet_details = document.getElementById('wallet-details');
+            var import_keys = document.getElementById('import-keys');
+            wallet_details.classList.add('non-active');
+            import_keys.classList.remove('non-active');
+        },
+        encryptData() {
+            var wallet_details = document.getElementById('wallet-details');
+            var encrypt_data = document.getElementById('encrypt-data');
+            wallet_details.classList.add('non-active');
+            encrypt_data.classList.remove('non-active');
+        },
+        decryptData() {
+            var wallet_details = document.getElementById('wallet-details');
+            var decrypt_data = document.getElementById('decrypt-data');
+            wallet_details.classList.add('non-active');
+            decrypt_data.classList.remove('non-active');
+        },
+        signDocs() {
+            var wallet_details = document.getElementById('wallet-details');
+            var sing_docs = document.getElementById('sign-docs');
+            wallet_details.classList.add('non-active');
+            sing_docs.classList.remove('non-active');
+        },
+        defaultClass() {
+            var wallet_details = document.getElementById('wallet-details');
+            var import_keys = document.getElementById('import-keys');
+            var encrypt_data = document.getElementById('encrypt-data');
+            var decrypt_data = document.getElementById('decrypt-data');
+            var sing_docs = document.getElementById('sign-docs');
+
+            wallet_details.classList.remove('non-active');
+            import_keys.classList.add('non-active');
+            encrypt_data.classList.add('non-active');
+            decrypt_data.classList.add('non-active');
+            sing_docs.classList.add('non-active');
         }
     },
     props: {
@@ -129,7 +214,7 @@
     box-shadow: -10px 0 80px rgb(17, 17, 17);
     }
     
-    .cloud input {
+    .main-main>div>div>input, .main-main>div>div>div>input {
         outline: none;
     border: none;
     width: 320px;
@@ -140,19 +225,23 @@ background: linear-gradient(90deg, rgba(48,48,48,1) 0%, rgba(51,51,51,1) 100%);
     font-size: 20px;
     }
 
-    .cloud button {
-        width: 320px;
+    .main-main>div>div>button {
+    width: 320px;
     padding: 15px 20px;
-    background: rgb(37, 37, 37);
+    background: rgb(66, 66, 66);
     color: whitesmoke;
     font-size: 20px;
     font-weight: 600;
     border: none;
     transition: .2s ease-in-out;
+    cursor: pointer;
     }
 
-    .cloud button:hover {
-        background: rgb(31, 31, 31);
+    .back-button {
+        background: none !important;
+        width: max-content !important; 
+        font-weight: 400 !important;
+        font-size: 15px !important;
     }
 
     .details-title {
@@ -174,7 +263,7 @@ background: linear-gradient(90deg, rgba(48,48,48,1) 0%, rgba(51,51,51,1) 100%);
     flex-direction: column;
     gap: 50px;
     background: rgb(48,48,48);
-background: linear-gradient(90deg, rgba(48,48,48,1) 0%, rgba(51,51,51,1) 100%); 
+    background: linear-gradient(90deg, rgba(48,48,48,1) 0%, rgba(51,51,51,1) 100%); 
     padding: 50px;
     }
     
@@ -200,13 +289,17 @@ background: linear-gradient(90deg, rgba(28,28,28,1) 0%, rgba(29,29,29,1) 100%);
     padding: 50px;
     }
     
-    .details-buttons .details-btn {
+    .details-buttons > button {
+        width: max-content !important;
+        background: none !important;
+        text-align: left;
     font-size: 16px;
     transition: 0.2s ease-in-out;
+    padding: 0 !important;
     }
     
-    .details-buttons .details-btn:hover {
-    padding-left: 10px;
+    .details-buttons > button:hover {
+    padding-left: 10px !important;
     }
     
     .details-btn {
@@ -258,6 +351,41 @@ background: linear-gradient(90deg, rgba(48,48,48,1) 0%, rgba(51,51,51,1) 100%);
     background-color: rgb(44, 44, 44);
     }
 
+    .import-keys div {
+        display: flex;
+    }
+
+    .encrypt-data div {
+        color: whitesmoke;
+        width: max-content;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .decrypt-data div {
+        color: whitesmoke;
+        width: max-content;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .sign-docs div {
+        color: whitesmoke;
+        width: max-content;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .non-active {
+        display: none;
+    }
+
     @media (max-width: 650px) {
         .cloud {
         width: 100vw;
@@ -269,7 +397,7 @@ background: linear-gradient(90deg, rgba(48,48,48,1) 0%, rgba(51,51,51,1) 100%);
         justify-content: center;
         align-items: center;
         }
-        .cloud > div {
+        .cloud > div, .import-keys div {
             display: flex;
             flex-direction: column;
         }
@@ -282,5 +410,8 @@ background: linear-gradient(90deg, rgba(48,48,48,1) 0%, rgba(51,51,51,1) 100%);
         .wallet-details > div {
             width: 100%;
         }
+        .non-active {
+        display: none;
+    }
     }
     </style>

@@ -18,7 +18,7 @@
         </div>
         <p v-if="isPasswordMismatch" class="isInvalid">Passwords must be the same</p>
         <p v-if="isPasswordInvalid" class="isInvalid">Password must be at least 8 characters long, contain at least one number, one special character and one uppercase letter</p>
-        <router-link to="/">
+        <router-link :to="'/wallet/' + walletName">
           <Button :disabled="isButtonDisabled" @click="handleCreateWallet" msg="Continue" className="fa-solid fa-angle-right" class="form_btn" id="form_btn"></Button>
         </router-link>
       </form>

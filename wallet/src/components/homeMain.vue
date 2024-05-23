@@ -20,7 +20,6 @@
 <script>
   import Button from './button_awesome.vue'
   import Wallet from '../components/wallet.vue'
-  import { createBeekeeper } from '@/helpers/beekeeperSession'
   
   export default {
     name: 'homeMain',
