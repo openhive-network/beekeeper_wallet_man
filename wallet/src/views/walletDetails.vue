@@ -27,8 +27,11 @@
             <div class="keys-space">
                 <p>Keys</p>
                 <input type="text">
-                <div class="keys">
-                    <span v-for="key in publicKeys">{{ key }}</span>
+                <div class="keys" v-if="publicKeys.length > 0">
+                    <span v-for="(key, index) in publicKeys" :key="index">{{ key }}</span>
+                </div>
+                <div class="keys" v-else>
+                    <span>Brak kluczy</span>
                 </div>
             </div>
         </div>
@@ -36,7 +39,7 @@
             <div>
                 <button @click="defaultClass()" class="back-button"><i class="fa-solid fa-xmark"></i> Back to wallet</button>
                 <input type="text" placeholder="Enter key" v-model="key">
-                <button @click="defaultClass()">Import key</button>
+                <button @click="importKeyToWallet()">Import key</button>
             </div>
         </div>
         <div class="encrypt-data non-active" id="encrypt-data">
@@ -46,8 +49,11 @@
                 <div class="keys-space">
                     <p>Keys</p>
                     <input type="text">
-                    <div class="keys">
-                        <span v-for="key in publicKeys">{{ key }}</span>
+                    <div class="keys" v-if="publicKeys.length > 0">
+                        <span v-for="(key, index) in publicKeys" :key="index">{{ key }}</span>
+                    </div>
+                    <div class="keys" v-else>
+                        <span>Brak kluczy</span>
                     </div>
                 </div>
                 <button @click="defaultClass()">Encrypt data</button>
@@ -60,8 +66,11 @@
                 <div class="keys-space">
                     <p>Keys</p>
                     <input type="text">
-                    <div class="keys">
-                        <span v-for="key in publicKeys">{{ key }}</span>
+                    <div class="keys" v-if="publicKeys.length > 0">
+                        <span v-for="(key, index) in publicKeys" :key="index">{{ key }}</span>
+                    </div>
+                    <div class="keys" v-else>
+                        <span>Brak kluczy</span>
                     </div>
                 </div>
                 <button @click="defaultClass()">Decrypt data</button>
@@ -74,8 +83,11 @@
                 <div class="keys-space">
                     <p>Keys</p>
                     <input type="text">
-                    <div class="keys">
-                        <span v-for="key in publicKeys">{{ key }}</span>
+                    <div class="keys" v-if="publicKeys.length > 0">
+                        <span v-for="(key, index) in publicKeys" :key="index">{{ key }}</span>
+                    </div>
+                    <div class="keys" v-else>
+                        <span>Brak kluczy</span>
                     </div>
                 </div>
                 <button @click="defaultClass()">Sign the documents</button>
@@ -90,10 +102,12 @@
     export default {
     data(){
     return{
+    key: null,
     wallet: [],
     password: '',
     publicKeys: [],
-    locked: true
+    locked: true,
+    privateKey: ''
     }
     },
     created(){
@@ -120,7 +134,7 @@
         async openWallet(walletName) {
             const wallet = this.$beekeeper.openWallet(walletName)
             try {
-                await wallet.unlock(this.password); // Spróbuj odblokować portfel
+                await wallet.unlock(this.password);
                 if(wallet.unlocked !== undefined){
                     this.wallet = {
                         name: wallet.name,
@@ -130,7 +144,7 @@
                 return wallet.unlocked;
             } catch (error) {
                 console.error('Błąd podczas odblokowywania portfela:', error);
-                return false; // Zwróć false, jeśli wystąpił błąd podczas odblokowywania portfela
+                return false;
             }
         },
         async closeWallet(walletName) {
@@ -142,11 +156,21 @@
                 console.error(error);
             }
         },
-        //TODO dokonczyc ta funkjce
-        async getKeys(walletName){
+        async getKeys(){
             const session = this.$beekeeper
-            const keys = session.openWallet(walletName).getPublicKeys()
-            this.publicKeys = keys
+            if(!this.wallet.locked){
+                const walletObject = session.openWallet(this.wallet.name).unlock(this.$password)
+                const keys = await walletObject.getPublicKeys()
+                console.log(keys)
+            }
+        },
+        async importKeyToWallet(){
+            const session = this.$beekeeper
+            if(!this.wallet.locked){
+                const walletObject = session.openWallet(this.wallet.name).unlock(this.$password)
+                walletObject.importKey(this.key)
+                console.log(keys)
+            }
         },
         importKeys() {
             var wallet_details = document.getElementById('wallet-details');
@@ -187,6 +211,10 @@
         }
     },
     props: {
+    key: {
+        type: String,
+        required: true
+    },
     walletName: {
     type: String,
     // required: true
